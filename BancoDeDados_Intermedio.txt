@@ -1,0 +1,25 @@
+Banco de Dados Intermediário
+
+SELECT 
+    Produto.Nome,
+    ProdutoCategoria.Nome,
+    ProdutoEstoque.Quantidade
+FROM Loja.Produto
+JOIN Loja.ProdutoCategoria
+    ON Produto.IdCategoria = ProdutoCategoria.IdCategoria
+JOIN Loja.ProdutoEstoque
+    ON Produto.IdProduto = ProdutoEstoque.IdProduto;
+
+
+DELETE FROM Loja.Produto
+WHERE IdCategoria = (
+    SELECT IdCategoria 
+    FROM Loja.ProdutoCategoria
+    WHERE Nome = 'Roupas'
+);
+
+SELECT 
+    Titulo + ' ' + PrimeiroNome + ' ' + MeioInicial + ' ' + UltimoNome 
+        AS NomeCompleto
+FROM Loja.Cliente;
+

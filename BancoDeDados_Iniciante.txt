@@ -1,0 +1,20 @@
+Desafio Iniciante
+
+INSERT INTO Loja.Produto (Nome, ValorCusto, PrecoVenda)
+VALUES ('Smartphone', 200, 400);
+
+UPDATE Loja.Produto
+SET PrecoVenda = 15
+WHERE Nome = 'Café';
+
+
+SELECT Nome, PrecoVenda
+FROM Loja.Produto
+ORDER BY PrecoVenda DESC
+LIMIT 5;
+
+
+DELETE FROM Loja.Produto
+WHERE PrecoVenda < ValorCusto;
+
+
